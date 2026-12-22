@@ -7,7 +7,7 @@ import Contact from "../utils/contact";
 
 export default function Home() {
   return (
-    <div className="bg-[#0d1117]">
+    <div className="bg-page">
       <Hero />
       <Projects />
       <Skills />

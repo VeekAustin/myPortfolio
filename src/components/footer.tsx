@@ -4,11 +4,11 @@ import { FaXTwitter } from "react-icons/fa6";
 import { GITHUB_URL, WhatsApp_URL, X_URL } from "../utils/links";
 // "/#id" so these also work when you are on /about
 const navLinks = [
-{ label: "About", href: "/about" },
-{ label: "Projects", href: "/#projects" },
-{ label: "Skills", href: "/#skills" },
-{ label: "Services", href: "/#services" },
-{ label: "Contact", href: "/#contact" },
+  { label: "About", href: "/about" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Services", href: "/#services" },
+  { label: "Contact", href: "/#contact" },
 ];
 const socialLinks = [
   { label: "GitHub", href: GITHUB_URL, icon: <FaGithub size={18} /> },
@@ -18,14 +18,14 @@ const socialLinks = [
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="border-t border-[#1a2e1e] bg[#0d1117]">
+    <footer className="border-t border-line bgpage">
       <div className="mx-auto max-w-5xl px-6 py-12">
         <div className="flex flex-col gap-8 sm:flexrow sm:items-start sm:justify-between">
           <div className="space-y-2">
-            <p className="text-lg font-semibold tracking-tight text-[#f0f6fc]">
+            <p className="text-lg font-semibold tracking-tight text-ink">
               Victor Augustine
             </p>
-            <p className="text-sm text-[#8b949e]">
+            <p className="text-sm text-muted">
               Fullstack developer building for the web.
             </p>
           </div>
@@ -35,7 +35,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#8b949e] transition-colors hover:text-[#238636]"
+                    className="text-sm text-muted transition-colors hover:text-ACCENT"
                   >
                     {link.label}
                   </Link>
@@ -44,9 +44,9 @@ export default function Footer() {
             </ul>
           </nav>
         </div>
-        <div className="my-8 border-t border[#1a2e1e]" />
+        <div className="my-8 border-t borderline" />
         <div className="flex flex-col gap-4 sm:flexrow sm:items-center sm:justify-between">
-          <p className="text-xs text-[#484f58]">
+          <p className="text-xs text-faint">
             &copy; {currentYear} Victor Augustine. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
@@ -57,7 +57,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="text-[#484f58] transition colors hover:text-[#238636]"
+                className="text-faint transition colors hover:text-ACCENT"
               >
                 {social.icon}
               </a>

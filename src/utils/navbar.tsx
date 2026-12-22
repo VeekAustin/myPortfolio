@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import ThemeToggle from "../components/theme-toggle";
 
 interface NavLink {
   href: string;
@@ -48,18 +49,19 @@ export default function Navbar() {
   const isActive = (link: NavLink) =>
     link.section ? active === link.section : pathname === link.href;
   return (
-    <nav className="fixed top-0 z-50 w-full border-b border-[#1a2e1e] bg-[#0d1117]/90 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <nav className="fixed top-0 z-50 w-full border-b border-line bg-page/90 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
+        <ThemeToggle />
         {/* Logo */}
         <Link
           href="/"
           onClick={() => setOpen(false)}
           className="flex items-center gap-2"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#238636] text-sm font-bold text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ACCENT text-sm font-bold text-white">
             VA
           </span>
-          <span className="hidden text-lg font-semibold text-[#f0f6fc] sm:block">
+          <span className="hidden text-lg font-semibold text-ink sm:block">
             Victor Augustine
           </span>
         </Link>
@@ -70,8 +72,8 @@ export default function Navbar() {
               <Link
                 href={link.href}
                 aria-current={isActive(link) ? "page" : undefined}
-                className={`font-medium transition-colors hover:text-[#238636] ${
-                  isActive(link) ? "text-[#238636]" : "text-[#8b949e]"
+                className={`font-medium transition-colors hover:text-ACCENT ${
+                  isActive(link) ? "text-ACCENT" : "text-muted"
                 }`}
               >
                 {link.label}
@@ -86,9 +88,9 @@ export default function Navbar() {
           aria-expanded={open}
           className="flex flex-col gap-1.5 p-2 md:hidden"
         >
-          <span className={`block h-0.5 w-6 bg[#c9d1d9] transition-transform duration-300 ${open ? "translate-y-2 rotate-45" : ""}`}/>
-          <span className={`block h-0.5 w-6 bg[#c9d1d9] transition-opacity duration-300 ${open ? "opacity-0" : ""}`}/>
-          <span className={`block h-0.5 w-6 bg[#c9d1d9] transition-transform duration-300 ${open ? "-translate-y-2 -rotate-45" : ""}`}/>
+          <span className={`block h-0.5 w-6 bg-body transition-transform duration-300 ${open ? "translate-y-2 rotate-45" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-body transition-opacity duration-300 ${open ? "opacity-0" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-body transition-transform duration-300 ${open ? "-translate-y-2 -rotate-45" : ""}`} />
         </button>
       </div>
       {/* Mobile drawer */}
@@ -100,7 +102,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-[#1a2e1e] bg-[#0d1117] md:hidden"
+            className="overflow-hidden border-t border-line bg-page md:hidden"
           >
             <ul className="flex flex-col gap-4 px-4 pb-4 pt-4">
               {navLinks.map((link) => (
@@ -108,8 +110,8 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className={`text-lg font-medium transition-colors hover:text-[#238636] ${
-                      isActive(link) ? "text[#238636]" : "text-[#8b949e]"
+                    className={`text-lg font-medium transition-colors hover:text-ACCENT ${
+                      isActive(link) ? "textACCENT" : "text-muted"
                     }`}
                   >
                     {link.label}

@@ -25,7 +25,7 @@ export default function FloatingChat() {
   )}`;
   const emailHref = `mailto:${EMAIL}? subject=${encodeURIComponent("Hello from your portfolio")}`;
   const optionClass =
-    "flex items-center gap-3 rounded-xl border border[#1a2e1e] bg-[#0d1117] px-4 py-3 text-sm font-medium text-[#c9d1d9] transition-colors hover:border[#238636] hover:text-[#f0f6fc]";
+    "flex items-center gap-3 rounded-xl border borderline bg-page px-4 py-3 text-sm font-medium text-body transition-colors hover:borderACCENT hover:text-ink";
   return (
     <div className="fixed bottom-6 left-6 z-50">
       <AnimatePresence>
@@ -38,12 +38,10 @@ export default function FloatingChat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.18 }}
-            className="absolute bottom-16 left-0 w-64 rounded-2xl border border-[#1a2e1e] bg-[#0f1a11] p-4 shadow-xl"
+            className="absolute bottom-16 left-0 w-64 rounded-2xl border border-line bg-surface p-4 shadow-xl"
           >
-            <p className="text-sm font-semibold text[#f0f6fc]">
-              Let&apos;s talk
-            </p>
-            <p className="mb-4 mt-1 text-sm text[#8b949e]">
+            <p className="text-sm font-semibold textink">Let&apos;s talk</p>
+            <p className="mb-4 mt-1 text-sm textmuted">
               Pick a channel and send me a message.
             </p>
             <div className="flex flex-col gap-2">
@@ -54,12 +52,12 @@ export default function FloatingChat() {
                   rel="noopener noreferrer"
                   className={optionClass}
                 >
-                  <FaWhatsapp className="text-lg text[#238636]" aria-hidden />
+                  <FaWhatsapp className="text-lg textACCENT" aria-hidden />
                   WhatsApp
                 </a>
               )}
               <a href={emailHref} className={optionClass}>
-                <FiMail className="text-lg text[#238636]" aria-hidden />
+                <FiMail className="text-lg textACCENT" aria-hidden />
                 Email
               </a>
             </div>
@@ -72,13 +70,13 @@ export default function FloatingChat() {
         aria-label={open ? "Close contact options" : "Open contact options"}
         aria-expanded={open}
         aria-controls="chat-panel"
-        className="relative flex h-12 w-12 items center justify-center rounded-full bg-[#238636] text-white shadow-lg transition-colors hover:bg-[#2ea043] focus-visible:outline-2 focus-visible:outline-offset-2 
-       focus-visible:outline-[#2ea043]"
+        className="relative flex h-12 w-12 items center justify-center rounded-full bg-ACCENT text-white shadow-lg transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 
+       focus-visible:outline-accent-hover"
       >
         {!open && (
           <span
             aria-hidden
-            className="absolute inset-0 rounded-full bg-[#238636] opacity-40 motion-safe:animate-ping"
+            className="absolute inset-0 rounded-full bg-ACCENT opacity-40 motion-safe:animate-ping"
           />
         )}
         <span className="relative flex items-center justify-center text-xl leading-none">

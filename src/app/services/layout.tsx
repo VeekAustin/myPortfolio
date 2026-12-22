@@ -9,10 +9,13 @@ const subLinks = [
   { href: "/services/mentorship", label: "Mentorship" },
 ];
 
-export default function ServicesLayout({ children }: { children: React.ReactNode }) {
+export default function ServicesLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div className="max-w-5xl mx-auto px-6 py-16">
-
       <div className="mb-10">
         <p className="text-xs tracking-[0.2em] uppercase text-green-500 font-medium mb-2">
           What I offer
@@ -22,7 +25,7 @@ export default function ServicesLayout({ children }: { children: React.ReactNode
         </h1>
       </div>
 
-      <nav className="flex gap-1 bg-[#0f1a11] border border-[#1a2e1e] rounded-xl p-1.5 w-fit mb-10">
+      <nav className="flex gap-1 bg-surface border border-line rounded-xl p-1.5 w-fit mb-10">
         {subLinks.map(({ href, label }) => (
           <Link
             key={href}
@@ -35,7 +38,6 @@ export default function ServicesLayout({ children }: { children: React.ReactNode
       </nav>
 
       {children}
-
     </div>
   );
 }

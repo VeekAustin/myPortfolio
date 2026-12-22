@@ -10,16 +10,16 @@ interface Project {
   liveUrl?: string;
   repoUrl?: string;
   repos?: { label: string; href: string }[];
-  image?: string; 
+  image?: string;
   featured?: boolean;
 }
 
 const projects: Project[] = [
   {
     title: "Trackr",
-    description: "A private log of what you have actually done, across teaching, coding, trading, or a course.",
-    what: 
-      "Create your own categories, each with a name and color, then log entries with a title, optional notes, and a date, including days you forgot to record. Unlike a to-do app, it records completed effort, so over time it becomes a history of your work.",
+    description:
+      "A private log of what you have actually done, across teaching, coding, trading, or a course.",
+    what: "Create your own categories, each with a name and color, then log entries with a title, optional notes, and a date, including days you forgot to record. Unlike a to-do app, it records completed effort, so over time it becomes a history of your work.",
     highlights: [
       "Signup and login with JWT authentication and bcrypt-hashed passwords",
       "Each user's data is private, enforced by protect middleware and role-based access",
@@ -27,7 +27,7 @@ const projects: Project[] = [
       "Global error handling, with the API tested end to end in Postman",
     ],
     tech: ["Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "JWT"],
-    liveUrl: "https://trackr-web-sigma.vercel.app/", 
+    liveUrl: "https://trackr-web-sigma.vercel.app/",
     repos: [
       { label: "Frontend", href: "https://github.com/VeekAustin/trackr-web" },
       { label: "API", href: "https://github.com/VeekAustin/trackr-api" },
@@ -47,16 +47,17 @@ const projects: Project[] = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="bg-[#0d1117] px-4 py-20">
+    <section id="projects" className="bg-page px-4 py-20">
       <div className="mx-auto max-w-6xl">
-        <p className="mb-2 text-center text-xs font-medium uppercase tracking-[0.2em] text-[#238636]">
+        <p className="mb-2 text-center text-xs font-medium uppercase tracking-[0.2em] text-ACCENT">
           What I have built
         </p>
-        <h2 className="mb-3 text-center text-4xl font-bold text-[#f0f6fc]">
+        <h2 className="mb-3 text-center text-4xl font-bold text-ink">
           Projects
         </h2>
-        <p className="mb-12 text-center text-sm text[#484f58]">
-          A full-stack app and a frontend build, each with a live demo and source.
+        <p className="mb-12 text-center text-sm textfaint">
+          A full-stack app and a frontend build, each with a live demo and
+          source.
         </p>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.map((project, i) => (
@@ -65,9 +66,9 @@ export default function Projects() {
               delay={i * 0.1}
               className={project.featured ? "h-full md:col-span-2" : "h-full"}
             >
-              <div className="flex h-full flex-col rounded-2xl border border-[#1a2e1e] bg-[#0f1a11] p-6 transition-colors hover:border-[#238636]">
+              <div className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-ACCENT">
                 {project.image && (
-                  <div className="relative mb-5 aspect-video overflow-hidden rounded-xl border border[#1a2e1e]">
+                  <div className="relative mb-5 aspect-video overflow-hidden rounded-xl border borderline">
                     <Image
                       src={project.image}
                       alt={`${project.title} screenshot`}
@@ -77,20 +78,20 @@ export default function Projects() {
                     />
                   </div>
                 )}
-                <h3 className="mb-1 text-xl font-bold text-[#f0f6fc]">
+                <h3 className="mb-1 text-xl font-bold text-ink">
                   {project.title}
                 </h3>
-                <p className="mb-3 text-sm font-medium text-[#238636]">
+                <p className="mb-3 text-sm font-medium text-ACCENT">
                   {project.description}
                 </p>
-                <p className="mb-5 text-sm leading-relaxed text-[#8b949e]">
+                <p className="mb-5 text-sm leading-relaxed text-muted">
                   {project.what}
                 </p>
                 {project.highlights && (
-                  <ul className="mb-5 space-y-1.5 text-sm text-[#8b949e]">
+                  <ul className="mb-5 space-y-1.5 text-sm text-muted">
                     {project.highlights.map((h) => (
                       <li key={h} className="flex gap-2">
-                        <span className="text[#238636]" aria-hidden>
+                        <span className="textACCENT" aria-hidden>
                           ✓
                         </span>
                         {h}
@@ -102,7 +103,7 @@ export default function Projects() {
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg[#1a2e1e] px-3 py-1 text-xs font-medium text[#238636]"
+                      className="rounded-full bgline px-3 py-1 text-xs font-medium textACCENT"
                     >
                       {t}
                     </span>
@@ -114,18 +115,23 @@ export default function Projects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-medium text-[#238636] transition-colors hover:text-[#2ea043]"
+                      className="text-sm font-medium text-ACCENT transition-colors hover:text-accent-hover"
                     >
                       Live Demo →
                     </a>
                   )}
-                  {(project.repos ?? (project.repoUrl ? [{ label: "GitHub", href: project.repoUrl }] : [])).map((r) => (
+                  {(
+                    project.repos ??
+                    (project.repoUrl
+                      ? [{ label: "GitHub", href: project.repoUrl }]
+                      : [])
+                  ).map((r) => (
                     <a
                       key={r.href}
                       href={r.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-medium text-[#8b949e] transition-colors hover:text-[#c9d1d9]"
+                      className="text-sm font-medium text-muted transition-colors hover:text-body"
                     >
                       {r.label} →
                     </a>
